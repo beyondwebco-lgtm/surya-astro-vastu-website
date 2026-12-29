@@ -1,6 +1,6 @@
 /**
  * Centralized site configuration for SURYA ASTRO VASTU.
- * Update contact details, logo path, services, gallery images,
+ * Update contact details, logo path, services, gallery sections,
  * and brand copy from this single file.
  */
 
@@ -19,9 +19,10 @@ export const siteConfig = {
   locationDisplay: "Yanam – 533464",
   locationFull: "Yanam – 533464, India",
   logoPath: "/images/surya-logo.png",
-  practitionerPhotoPath: "/images/practitioner-office.jpeg",
+  practitionerPhotoPath:
+    "/images/about/surya-astro-vastu-astrology-classroom-group-session.jpeg",
   practitionerPhotoAlt:
-    "Chittoory Shanmukyeshu at his Surya Astro Vastu consultation desk with a Vastu chakra chart",
+    "Chittoory Shanmukyeshu during an astrology and Vastu classroom session at Surya Astro Vastu",
   disclaimerNote: "Consultations are offered for personal guidance.",
 };
 
@@ -173,57 +174,104 @@ export const connectSteps = [
   },
 ] as const;
 
+export type GalleryCategoryId = "consultations" | "awards" | "seminars";
+
+export interface GallerySectionGroup {
+  id: GalleryCategoryId;
+  title: string;
+  subtitle: string;
+}
+
 export interface GalleryItem {
   id: string;
+  category: GalleryCategoryId;
   src: string;
   alt: string;
   title: string;
   caption: string;
-  featured?: boolean;
 }
+
+export const gallerySections: GallerySectionGroup[] = [
+  {
+    id: "consultations",
+    title: "Office & Client Consultations",
+    subtitle:
+      "Inside the consultation room with Vastu charts, visitors, and group sessions.",
+  },
+  {
+    id: "awards",
+    title: "Awards & Recognitions",
+    subtitle:
+      "Stage presentations, certificate moments, and astrology award gatherings.",
+  },
+  {
+    id: "seminars",
+    title: "Seminars & Group Workshops",
+    subtitle:
+      "Community participation and group portraits from Vastu and astrology seminars.",
+  },
+];
 
 export const galleryItems: GalleryItem[] = [
   {
-    id: "consultation-desk",
-    src: "/images/gallery/consultation-desk.jpeg",
-    alt: "Chittoory Shanmukyeshu seated at his Surya Astro Vastu consultation desk with visitors and a Vastu chakra chart on the wall",
-    title: "Consultation Space",
-    caption: "Office setting with Vastu directional chart and floor plan.",
-    featured: true,
+    id: "astrology-classroom-group-session",
+    category: "consultations",
+    src: "/images/gallery/consultations/surya-astro-vastu-astrology-classroom-group-session.jpeg",
+    alt: "Surya Astro Vastu astrology classroom and consultation group session with Vastu chakra chart",
+    title: "Astrology Classroom & Group Session",
+    caption:
+      "Seated at the consultation desk with visitors, charts, and a Vastu directional board.",
   },
   {
-    id: "office-visit",
-    src: "/images/gallery/office-visit.jpeg",
-    alt: "Visitors with Chittoory Shanmukyeshu inside the Surya Astro Vastu office next to a Vastu Shakti Chakra chart",
-    title: "Office Interaction",
-    caption: "A welcoming moment with visitors at the consultation office.",
+    id: "client-group-with-consultant",
+    category: "consultations",
+    src: "/images/gallery/consultations/surya-astro-vastu-client-group-with-astrology-consultant.jpeg",
+    alt: "Client group with Chittoory Shanmukyeshu at the Surya Astro Vastu consultation office",
+    title: "Client Group Visit & Felicitation",
+    caption:
+      "A warm moment with visiting clients at the consultation office next to the Vastu chart.",
   },
   {
-    id: "vastu-event",
-    src: "/images/gallery/vastu-event.jpeg",
-    alt: "Chittoory Shanmukyeshu participating on stage during a Vastu gathering",
-    title: "Vastu Event Gathering",
-    caption: "Participation at a Vastu community event.",
+    id: "vastu-award-stage-presentation",
+    category: "awards",
+    src: "/images/gallery/awards/surya-astro-vastu-vastu-award-stage-presentation-02.jpeg",
+    alt: "Vastu award stage presentation featuring Chittoory Shanmukyeshu",
+    title: "Vastu Award Stage Presentation",
+    caption: "Stage recognition captured during a Vastu gathering.",
   },
   {
-    id: "workshop-group",
-    src: "/images/gallery/workshop-group.jpeg",
-    alt: "Group photograph of participants at a Vastu and astrology workshop",
-    title: "Workshop Participants",
-    caption: "Group moment from a Vastu and astrology workshop session.",
+    id: "certificate-award-presentation",
+    category: "awards",
+    src: "/images/gallery/awards/surya-astro-vastu-certificate-award-presentation.jpeg",
+    alt: "Certificate presentation moment with Chittoory Shanmukyeshu at an astrology event",
+    title: "Certificate Presentation",
+    caption: "Receiving a certificate during a seminar event.",
   },
   {
-    id: "seminar-gathering",
-    src: "/images/gallery/seminar-gathering.jpeg",
-    alt: "Chittoory Shanmukyeshu at an astrology seminar gathering",
-    title: "Seminar Session",
-    caption: "Attending a traditional astrology seminar gathering.",
+    id: "pradhanotsava-astrology-award-ceremony",
+    category: "awards",
+    src: "/images/gallery/awards/surya-astro-vastu-pradhanotsava-astrology-award-ceremony.jpeg",
+    alt: "Award Pradanotsava Ceremony and Astrology Seminar gathering at Mahati Auditorium",
+    title: "Pradhanotsava Astrology Award Ceremony",
+    caption:
+      "Captured on stage at the Award Pradanotsava Ceremony and Astrology Seminar.",
   },
   {
-    id: "astrology-seminar",
-    src: "/images/gallery/astrology-seminar.jpeg",
-    alt: "Group photograph from an astrology seminar held at Mahati Auditorium",
-    title: "Astrology Seminar",
-    caption: "Moments captured at an astrology seminar gathering.",
+    id: "seminar-group-portrait-wide",
+    category: "seminars",
+    src: "/images/gallery/seminars/surya-astro-vastu-seminar-group-portrait-wide.jpeg",
+    alt: "Wide group portrait of participants at a Vastu and astrology seminar",
+    title: "Seminar Group Portrait",
+    caption:
+      "A lively wide group portrait with participants from a Vastu and astrology seminar.",
+  },
+  {
+    id: "seminar-group-portrait-01",
+    category: "seminars",
+    src: "/images/gallery/seminars/surya-astro-vastu-seminar-group-portrait-01.jpeg",
+    alt: "Participants posing together at a Surya Astro Vastu seminar session",
+    title: "Workshop & Seminar Gathering",
+    caption:
+      "Participants gathered together during a Vastu and astrology seminar session.",
   },
 ];
