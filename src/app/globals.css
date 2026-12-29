@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand color tokens — easy to update */
+  --color-maroon: #4a1020;
+  --color-maroon-deep: #320a15;
+  --color-maroon-soft: #63182d;
+  --color-saffron: #d97418;
+  --color-saffron-hover: #be6210;
+  --color-gold: #c69a44;
+  --color-gold-light: #e7c982;
+  --color-gold-pale: #f6e9c8;
+  --color-ivory: #fff9ef;
+  --color-cream: #f8efe0;
+  --color-ink: #33251f;
+  --color-ink-muted: #655148;
+  --color-border-warm: #e8dcc8;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-saffron);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle sun-ray radial glow for hero background */
+.hero-sun-backdrop {
+  background:
+    radial-gradient(circle at 75% 42%, rgba(217, 116, 24, 0.22) 0%, rgba(198, 154, 68, 0.1) 28%, transparent 56%),
+    radial-gradient(circle at 18% 18%, rgba(198, 154, 68, 0.16) 0%, transparent 42%),
+    linear-gradient(160deg, #fff9ef 0%, #fbf0dc 48%, #f6e5c6 100%);
+}
+
+/* Soft maroon spiritual texture gradient */
+.maroon-sanctum-bg {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(217, 116, 24, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 12% 85%, rgba(198, 154, 68, 0.16) 0%, transparent 42%),
+    linear-gradient(145deg, #4a1020 0%, #380b18 60%, #2d0812 100%);
+}
+
+/* Gentle decorative rotation for subtle hero mandala */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin {
+    animation: none;
+  }
+}
