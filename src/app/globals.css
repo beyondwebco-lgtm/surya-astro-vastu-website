@@ -1,28 +1,34 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Brand color tokens — easy to update */
-  --color-maroon: #4a1020;
-  --color-maroon-deep: #320a15;
-  --color-maroon-soft: #63182d;
-  --color-saffron: #d97418;
-  --color-saffron-hover: #be6210;
-  --color-gold: #c69a44;
-  --color-gold-light: #e7c982;
-  --color-gold-pale: #f6e9c8;
-  --color-ivory: #fff9ef;
-  --color-cream: #f8efe0;
-  --color-ink: #33251f;
-  --color-ink-muted: #655148;
-  --color-border-warm: #e8dcc8;
-
-  /* Typography */
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+:root {
+  --cream: #fff8ee;
+  --maroon: #4a1020;
+  --maroon-deep: #2a0912;
+  --orange: #e8750a;
+  --gold: #d4a64a;
+  --text: #2b1a17;
+  --sun-gradient: linear-gradient(135deg, #f6b93b, #e8750a);
 }
 
-:root {
-  color-scheme: light;
+@theme inline {
+  /* Reusable theme color tokens */
+  --color-cream: #fff8ee;
+  --color-cream-soft: #f7ecda;
+  --color-maroon: #4a1020;
+  --color-maroon-deep: #2a0912;
+  --color-maroon-soft: #5f162b;
+  --color-orange: #e8750a;
+  --color-orange-hover: #f0841f;
+  --color-gold: #d4a64a;
+  --color-gold-light: #e8cb84;
+  --color-gold-pale: #f5e6c3;
+  --color-ink: #2b1a17;
+  --color-ink-muted: #5c4640;
+  --color-border-warm: #e7d8be;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), var(--font-telugu), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), var(--font-telugu), system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -31,39 +37,56 @@ html {
 }
 
 body {
-  background-color: var(--color-ivory);
-  color: var(--color-ink);
+  background-color: var(--cream);
+  color: var(--text);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Telugu typography polish when toggled */
+html[lang="te"] body {
+  font-family: var(--font-telugu), var(--font-jakarta), system-ui, sans-serif;
+}
+
+html[lang="te"] .font-serif {
+  font-family: var(--font-telugu), var(--font-cormorant), serif;
+}
+
 /* Accessible visible focus rings */
 :focus-visible {
-  outline: 2px solid var(--color-saffron);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* Subtle sun-ray radial glow for hero background */
-.hero-sun-backdrop {
+/* Rich maroon spiritual gradient */
+.maroon-hero-bg {
   background:
-    radial-gradient(circle at 75% 42%, rgba(217, 116, 24, 0.22) 0%, rgba(198, 154, 68, 0.1) 28%, transparent 56%),
-    radial-gradient(circle at 18% 18%, rgba(198, 154, 68, 0.16) 0%, transparent 42%),
-    linear-gradient(160deg, #fff9ef 0%, #fbf0dc 48%, #f6e5c6 100%);
+    radial-gradient(circle at 76% 44%, rgba(212, 166, 74, 0.16) 0%, rgba(232, 117, 10, 0.08) 26%, transparent 56%),
+    radial-gradient(circle at 14% 20%, rgba(212, 166, 74, 0.1) 0%, transparent 40%),
+    linear-gradient(155deg, #4a1020 0%, #3a0c19 52%, #2a0912 100%);
 }
 
-/* Soft maroon spiritual texture gradient */
-.maroon-sanctum-bg {
+.maroon-section-bg {
   background:
-    radial-gradient(circle at 85% 20%, rgba(217, 116, 24, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 12% 85%, rgba(198, 154, 68, 0.16) 0%, transparent 42%),
-    linear-gradient(145deg, #4a1020 0%, #380b18 60%, #2d0812 100%);
+    radial-gradient(circle at 86% 18%, rgba(212, 166, 74, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 12% 84%, rgba(232, 117, 10, 0.1) 0%, transparent 40%),
+    linear-gradient(145deg, #4a1020 0%, #370b18 62%, #2a0912 100%);
 }
 
-/* Gentle decorative rotation for subtle hero mandala */
-@keyframes slow-spin {
+.btn-sun-gradient {
+  background: var(--sun-gradient);
+  color: var(--maroon-deep);
+}
+
+.btn-sun-gradient:hover {
+  filter: brightness(1.06);
+}
+
+/* Slow 60s rotation for separate decorative compass ring */
+@keyframes slow-compass-rotate {
   from {
     transform: rotate(0deg);
   }
@@ -72,15 +95,62 @@ body {
   }
 }
 
-.animate-slow-spin {
-  animation: slow-spin 90s linear infinite;
+.animate-compass-60 {
+  animation: slow-compass-rotate 60s linear infinite;
 }
 
+/* Services marquee — smooth 30s loop */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* One-time gentle fade-up reveal */
+.fade-up-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.fade-up-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion preferences strictly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-slow-spin {
-    animation: none;
+
+  .animate-compass-60,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .fade-up-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .step-line-fill {
+    transition: none !important;
+    transform: scaleX(1) !important;
   }
 }

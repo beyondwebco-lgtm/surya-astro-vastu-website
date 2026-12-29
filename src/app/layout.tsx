@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Noto_Sans_Telugu,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 
@@ -14,6 +18,13 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const telugu = Noto_Sans_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-telugu",
   display: "swap",
 });
 
@@ -59,8 +70,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-ivory text-ink antialiased selection:bg-gold-pale selection:text-maroon">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jakarta.variable} ${telugu.variable}`}
+    >
+      <body className="min-h-screen bg-cream text-ink antialiased selection:bg-gold-pale selection:text-maroon-deep">
         {children}
       </body>
     </html>

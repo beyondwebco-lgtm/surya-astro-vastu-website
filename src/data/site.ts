@@ -10,10 +10,10 @@ export const siteConfig = {
   established: "2019",
   experienceYears: "7",
   experienceText: "7 years of experience in Vastu and astrology",
-  phoneDisplay: "+91 97050 60561",
-  phoneHref: "tel:+919705060561",
-  whatsappNumber: "919705060561",
-  whatsappBaseUrl: "https://wa.me/919705060561",
+  phoneDisplay: "+91 78310 39456",
+  phoneHref: "tel:+917831039456",
+  whatsappNumber: "917831039456",
+  whatsappBaseUrl: "https://wa.me/917831039456",
   whatsappDefaultMessage:
     "Hello, I would like to know more about your Vastu and astrology services.",
   locationDisplay: "Yanam – 533464",
@@ -189,6 +189,7 @@ export interface GalleryItem {
   alt: string;
   title: string;
   caption: string;
+  objectPosition?: string;
 }
 
 export const gallerySections: GallerySectionGroup[] = [
@@ -209,6 +210,37 @@ export const gallerySections: GallerySectionGroup[] = [
     title: "Seminars & Group Workshops",
     subtitle:
       "Community participation and group portraits from Vastu and astrology seminars.",
+  },
+];
+
+export interface CertificateItem {
+  id: string;
+  src?: string;
+  alt: string;
+  title: string;
+  subtitle?: string;
+}
+
+/**
+ * Place real certificate images inside /public/images/certificates/
+ * and fill in `src` below (e.g. "/images/certificates/certificate-01.jpg").
+ * Cards without `src` display a clean upload placeholder.
+ */
+export const certificates: CertificateItem[] = [
+  {
+    id: "certificate-01",
+    alt: "Certificate placeholder 1 for Surya Astro Vastu",
+    title: "Certificate 1",
+  },
+  {
+    id: "certificate-02",
+    alt: "Certificate placeholder 2 for Surya Astro Vastu",
+    title: "Certificate 2",
+  },
+  {
+    id: "certificate-03",
+    alt: "Certificate placeholder 3 for Surya Astro Vastu",
+    title: "Certificate 3",
   },
 ];
 
@@ -251,10 +283,11 @@ export const galleryItems: GalleryItem[] = [
     id: "pradhanotsava-astrology-award-ceremony",
     category: "awards",
     src: "/images/gallery/awards/surya-astro-vastu-pradhanotsava-astrology-award-ceremony.jpeg",
-    alt: "Award Pradanotsava Ceremony and Astrology Seminar gathering at Mahati Auditorium",
+    alt: "Award Pradanotsava Ceremony and Astrology Seminar gathering at Mahati Auditorium, Tirumala Tirupati Devasthanams",
     title: "Pradhanotsava Astrology Award Ceremony",
     caption:
-      "Captured on stage at the Award Pradanotsava Ceremony and Astrology Seminar.",
+      "Award Pradanotsava Ceremony & Astrology Seminar, Mahati Auditorium, Tirumala Tirupati Devasthanams (11 Dec 2024).",
+    objectPosition: "50% 30%",
   },
   {
     id: "seminar-group-portrait-wide",

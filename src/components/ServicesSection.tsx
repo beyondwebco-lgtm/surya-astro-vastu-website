@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   ArrowRight,
@@ -9,6 +11,8 @@ import {
   Sun,
 } from "lucide-react";
 import { getWhatsAppUrl, services, type ServiceIconKey } from "@/data/site";
+import { FadeIn } from "./FadeIn";
+import { useLanguage } from "./LanguageContext";
 import { OrnateDivider } from "./SunMotif";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -30,107 +34,96 @@ function ServiceIcon({ icon }: { icon: ServiceIconKey }) {
   }
 }
 
-const cardStyles = [
-  "bg-ivory border-gold/35 hover:border-saffron/60",
-  "bg-cream/65 border-maroon/15 hover:border-gold",
-  "bg-ivory border-gold/35 hover:border-maroon/40",
-  "bg-cream/65 border-saffron/25 hover:border-saffron/60",
-  "bg-ivory border-maroon/15 hover:border-gold",
-  "bg-cream/65 border-gold/35 hover:border-saffron/60",
-];
-
-const iconBadgeStyles = [
-  "bg-saffron/12 text-saffron ring-saffron/25",
-  "bg-maroon/10 text-maroon ring-maroon/20",
-  "bg-gold/20 text-maroon ring-gold/40",
-  "bg-saffron/12 text-saffron ring-saffron/25",
-  "bg-maroon/10 text-maroon ring-maroon/20",
-  "bg-gold/20 text-maroon ring-gold/40",
-];
-
 export function ServicesSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="services"
-      className="relative border-y border-border-warm bg-cream/55 py-20 sm:py-24 lg:py-28"
+      className="relative border-t border-gold/25 bg-cream py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] text-saffron uppercase">
-            Traditional Guidance
+        <FadeIn className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold tracking-[0.2em] text-maroon uppercase">
+            {t.services.eyebrow}
           </p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-maroon sm:text-4xl lg:text-5xl">
-            Our Services
+            {t.services.heading}
           </h2>
           <OrnateDivider className="my-5" />
           <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-            Six traditional areas of Vastu and astrology offered for thoughtful,
-            personal guidance.
+            {t.services.subtitle}
           </p>
-        </div>
+        </FadeIn>
 
-        {/* Service Cards Grid */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <article
-              key={service.id}
-              className={`group flex h-full flex-col justify-between rounded-3xl border p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${cardStyles[index % cardStyles.length]}`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-4">
-                  <span
-                    className={`flex h-13 w-13 items-center justify-center rounded-2xl ring-1 transition-transform duration-300 group-hover:scale-105 ${iconBadgeStyles[index % iconBadgeStyles.length]}`}
-                  >
-                    <ServiceIcon icon={service.icon} />
-                  </span>
-                  <span className="rounded-full bg-gold-pale/70 px-3 py-1 text-[11px] font-semibold tracking-wider text-maroon/85 uppercase">
-                    {service.accentTag}
-                  </span>
-                </div>
+          {services.map((service, index) => {
+            const localized = t.services.items[service.id];
+            const serviceName = localized?.name || service.name;
+            const serviceTag = localized?.tag || service.accentTag;
+            const serviceDesc = localized?.description || service.description;
+            const serviceHighlights =
+              localized?.highlights || service.highlights;
 
-                <h3 className="mt-6 font-serif text-2xl font-semibold text-maroon">
-                  {service.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
-                  {service.description}
-                </p>
+            const waMessage = `Hello, I would like to enquire about ${service.name} services.`;
 
-                <ul className="mt-5 space-y-1.5 border-t border-border-warm/80 pt-4">
-                  {service.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2 text-xs font-medium text-ink/85"
+            return (
+              <FadeIn key={service.id} delayMs={index * 60}>
+                <article className="group flex h-full flex-col justify-between rounded-3xl border border-gold/40 bg-cream-soft/55 p-7 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:bg-cream hover:shadow-lg">
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="flex h-13 w-13 items-center justify-center rounded-2xl border border-gold/40 bg-cream text-maroon transition-colors duration-300 group-hover:border-orange/40 group-hover:bg-orange/12 group-hover:text-orange">
+                        <ServiceIcon icon={service.icon} />
+                      </span>
+                      <span className="rounded-full border border-gold/35 bg-cream px-3 py-1 text-[11px] font-semibold tracking-wider text-maroon uppercase">
+                        {serviceTag}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-serif text-2xl font-semibold text-maroon">
+                      {serviceName}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                      {serviceDesc}
+                    </p>
+
+                    <ul className="mt-5 space-y-1.5 border-t border-border-warm pt-4">
+                      {serviceHighlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 text-xs font-medium text-ink"
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-gold"
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-2">
+                    <a
+                      href={getWhatsAppUrl(waMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-between rounded-full border border-maroon/25 bg-cream px-4 py-2.5 text-sm font-semibold text-maroon-deep transition-all hover:border-orange hover:bg-orange hover:text-maroon-deep"
                     >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-gold"
+                      <span className="inline-flex items-center gap-2">
+                        <WhatsAppIcon className="h-4 w-4" />
+                        {t.services.enquireBtn}
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-2">
-                <a
-                  href={getWhatsAppUrl(service.whatsappMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-between rounded-full border border-maroon/20 bg-ivory px-4 py-2.5 text-sm font-semibold text-maroon transition-all hover:border-maroon hover:bg-maroon hover:text-ivory"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <WhatsAppIcon className="h-4 w-4" />
-                    Enquire Now
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </article>
-          ))}
+                    </a>
+                  </div>
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>
