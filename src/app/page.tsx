@@ -39,6 +39,8 @@ export default function HomePage() {
           <ServicesMarquee />
           {/* 3. Cream About Section */}
           <AboutSection />
+          {/* Certificates & Training (placed right after About) */}
+          <CertificatesSection />
           {/* 4. Cream Services Section */}
           <ServicesSection />
           {/* Optional 16-Zone Vastu Wheel (hidden until client approves zone content) */}
@@ -50,8 +52,6 @@ export default function HomePage() {
           <ServicePickerSection />
           {/* 7. Cream Gallery */}
           <GallerySection />
-          {/* Certificates Section (ready for uploaded certificate images) */}
-          <CertificatesSection />
           {/* Optional Testimonials (hidden until real approved reviews exist) */}
           <TestimonialsSection />
           {/* 8. FAQ */}

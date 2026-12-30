@@ -1,35 +1,23 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
-import { Award, Expand, X } from "lucide-react";
-import { certificates, type CertificateItem } from "@/data/site";
+import React from "react";
+import { Award, Calendar, ExternalLink, FileText, User } from "lucide-react";
+import { certificates } from "@/data/site";
+import { FadeIn } from "./FadeIn";
 import { useLanguage } from "./LanguageContext";
-import { OrnateDivider } from "./SunMotif";
+import { OrnateDivider, SunCompassMandala } from "./SunMotif";
 
 export function CertificatesSection() {
   const { t } = useLanguage();
-  const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
-
-  const closeModal = useCallback(() => setActiveCert(null), []);
-
-  useEffect(() => {
-    if (!activeCert) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeCert, closeModal]);
 
   return (
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="border-t border-gold/25 bg-cream-soft/65 py-20 sm:py-24"
+      className="relative border-t border-gold/25 bg-cream-soft/65 py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <FadeIn className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.2em] text-maroon uppercase">
             {t.certificates.eyebrow}
           </p>
@@ -40,105 +28,108 @@ export function CertificatesSection() {
             {t.certificates.heading}
           </h2>
           <OrnateDivider className="my-5" />
-          <p className="text-base leading-relaxed text-ink-muted">
+          <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
             {t.certificates.subtitle}
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((cert) => (
-            <figure
-              key={cert.id}
-              className="group overflow-hidden rounded-3xl border border-gold/40 bg-cream shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-md"
-            >
-              {cert.src ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveCert(cert)}
-                  className="relative block aspect-[4/3] w-full overflow-hidden bg-cream-soft focus-visible:outline-offset-0"
-                  aria-label={`View larger certificate: ${cert.title}`}
-                >
-                  <Image
-                    src={cert.src}
-                    alt={cert.alt}
-                    width={800}
-                    height={600}
-                    className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {certificates.map((cert, index) => (
+            <FadeIn key={cert.id} delayMs={index * 60}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gold/40 bg-cream shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-lg">
+                {/* Consistent miniature certificate visual header */}
+                <div className="maroon-section-bg relative flex flex-col items-center justify-center overflow-hidden px-6 py-8 text-center text-cream">
+                  <div
+                    className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 text-gold/15"
+                    aria-hidden="true"
+                  >
+                    <SunCompassMandala className="h-full w-full" />
+                  </div>
+                  <div
+                    className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/35"
+                    aria-hidden="true"
                   />
-                  <span className="pointer-events-none absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-cream/95 text-maroon opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100">
-                    <Expand className="h-4 w-4" aria-hidden="true" />
+
+                  <span className="relative z-10 flex h-13 w-13 items-center justify-center rounded-full border border-gold/65 bg-cream/12 text-gold-light shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <Award className="h-6 w-6" aria-hidden="true" />
                   </span>
-                </button>
-              ) : (
-                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center border-b border-dashed border-gold/55 bg-cream-soft/75 px-6 text-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/45 bg-cream text-maroon shadow-xs">
-                    <Award className="h-7 w-7" aria-hidden="true" />
-                  </span>
-                  <p className="mt-4 font-serif text-lg font-semibold text-maroon">
-                    {t.certificates.placeholderLabel}
+                  <p className="relative z-10 mt-3 text-[11px] font-semibold tracking-[0.16em] text-gold-light uppercase">
+                    {cert.certificateType}
                   </p>
-                  <p className="mt-1 text-xs text-ink-muted">
-                    {t.certificates.placeholderHint}
+                  <p className="relative z-10 mt-1 inline-flex items-center gap-1 text-[11px] text-cream/75">
+                    <FileText className="h-3 w-3" aria-hidden="true" />
+                    {t.certificates.pdfLabel}
                   </p>
                 </div>
-              )}
 
-              <figcaption className="px-5 py-4 text-center">
-                <h3 className="font-serif text-xl font-semibold text-maroon">
-                  {cert.title}
-                </h3>
-                {cert.subtitle && (
-                  <p className="mt-1 text-xs text-ink-muted sm:text-sm">
-                    {cert.subtitle}
-                  </p>
-                )}
-              </figcaption>
-            </figure>
+                {/* Verified document details */}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <h3 className="font-serif text-2xl leading-snug font-semibold text-maroon">
+                      {cert.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm font-medium text-ink">
+                      <span className="text-ink-muted">
+                        {t.certificates.issuerLabel}:{" "}
+                      </span>
+                      {cert.issuer}
+                    </p>
+
+                    <dl className="mt-4 space-y-2 border-t border-border-warm pt-4 text-xs text-ink-muted sm:text-sm">
+                      <div className="flex items-start gap-2">
+                        <User
+                          className="mt-0.5 h-4 w-4 shrink-0 text-maroon/80"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="sr-only">
+                            {t.certificates.recipientLabel}
+                          </dt>
+                          <dd className="font-medium text-ink">
+                            {cert.recipientName}
+                          </dd>
+                        </div>
+                      </div>
+
+                      {cert.dateLabel && (
+                        <div className="flex items-start gap-2">
+                          <Calendar
+                            className="mt-0.5 h-4 w-4 shrink-0 text-maroon/80"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="sr-only">
+                              {t.certificates.dateLabel}
+                            </dt>
+                            <dd>{cert.dateLabel}</dd>
+                          </div>
+                        </div>
+                      )}
+                    </dl>
+                  </div>
+
+                  <div className="mt-6 pt-2">
+                    <a
+                      href={cert.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.certificates.viewBtn}: ${cert.title} (opens PDF in new tab)`}
+                      className="btn-sun-gradient inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-maroon-deep shadow-xs transition-all hover:shadow-md"
+                    >
+                      <span>{t.certificates.viewBtn}</span>
+                      <ExternalLink
+                        className="h-4 w-4 text-maroon-deep"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </FadeIn>
           ))}
         </div>
       </div>
-
-      {/* Lightbox for real uploaded certificates */}
-      {activeCert && activeCert.src && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeCert.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-maroon-deep/92 p-4 backdrop-blur-sm sm:p-6"
-          onClick={closeModal}
-        >
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-gold/50 bg-cream shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={closeModal}
-              aria-label="Close certificate preview"
-              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-maroon text-cream transition-colors hover:bg-maroon-deep"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="relative aspect-[4/3] w-full bg-maroon-deep sm:aspect-[16/10]">
-              <Image
-                src={activeCert.src}
-                alt={activeCert.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 896px"
-                className="object-contain"
-              />
-            </div>
-            <div className="border-t border-gold/30 bg-cream px-6 py-4">
-              <h3 className="font-serif text-xl font-semibold text-maroon">
-                {activeCert.title}
-              </h3>
-              {activeCert.subtitle && (
-                <p className="text-sm text-ink-muted">{activeCert.subtitle}</p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

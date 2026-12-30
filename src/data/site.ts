@@ -215,32 +215,71 @@ export const gallerySections: GallerySectionGroup[] = [
 
 export interface CertificateItem {
   id: string;
-  src?: string;
-  alt: string;
   title: string;
-  subtitle?: string;
+  certificateType: string;
+  issuer: string;
+  recipientName: string;
+  dateLabel?: string;
+  pdfUrl: string;
+  alt: string;
 }
 
 /**
- * Place real certificate images inside /public/images/certificates/
- * and fill in `src` below (e.g. "/images/certificates/certificate-01.jpg").
- * Cards without `src` display a clean upload placeholder.
+ * Five PDF certificates copied untouched into /public/certificates/
+ * with URL-friendly filenames. Titles, issuers, recipient names, and dates
+ * match the text printed on each document.
  */
 export const certificates: CertificateItem[] = [
   {
-    id: "certificate-01",
-    alt: "Certificate placeholder 1 for Surya Astro Vastu",
-    title: "Certificate 1",
+    id: "mega-vastu-yatra",
+    title: "Mega Vastu Yatra",
+    certificateType: "Certificate of Completion",
+    issuer: "Occult King (Arihant Raaj)",
+    recipientName: "CHITTOORY SHANMUKYESU",
+    dateLabel: "31 May 2026",
+    pdfUrl: "/certificates/mega-vastu-yatra-occult-king.pdf",
+    alt: "Mega Vastu Yatra Certificate of Completion issued by Occult King",
   },
   {
-    id: "certificate-02",
-    alt: "Certificate placeholder 2 for Surya Astro Vastu",
-    title: "Certificate 2",
+    id: "palmistry-advance-course",
+    title: "Palmistry Advance Course",
+    certificateType: "Certificate of Completion",
+    issuer: "THE PRROPHECY™ (Dr. Debdut Choudhary)",
+    recipientName: "Chittoory shanmukyeshu",
+    dateLabel: "October 2026",
+    pdfUrl: "/certificates/palmistry-advance-course-the-prrophecy.pdf",
+    alt: "Palmistry Advance Course Certificate of Completion issued by THE PRROPHECY",
   },
   {
-    id: "certificate-03",
-    alt: "Certificate placeholder 3 for Surya Astro Vastu",
-    title: "Certificate 3",
+    id: "advance-numerology-mentorship",
+    title: "Advance Numerology Mentorship Program",
+    certificateType: "Certificate of Completion",
+    issuer: "Occult Gurukul (Astro Arun Pandit)",
+    recipientName: "CHITTOORY YESU BABU",
+    pdfUrl:
+      "/certificates/advance-numerology-mentorship-program-occult-gurukul.pdf",
+    alt: "Advance Numerology Mentorship Program Certificate of Completion issued by Occult Gurukul",
+  },
+  {
+    id: "vastu-advance-course",
+    title: "Vastu Advance Course",
+    certificateType: "Certificate of Completion",
+    issuer: "Vastu Shikhar (Acharya Pankaj Kumar)",
+    recipientName: "Chittoory yesu babu",
+    dateLabel: "29 Feb 2024",
+    pdfUrl: "/certificates/vastu-advance-course-vastu-shikhar.pdf",
+    alt: "Vastu Advance Course Certificate of Completion issued by Vastu Shikhar",
+  },
+  {
+    id: "pendulum-dowsing-course",
+    title: "Pendulum Dowsing Course",
+    certificateType: "Certificate of Appreciation",
+    issuer: "Suryanshm School of Astrology, Pathankot",
+    recipientName: "Chittoory Yesu Babu",
+    dateLabel: "2023",
+    pdfUrl:
+      "/certificates/pendulum-dowsing-course-suryanshm-school-of-astrology.pdf",
+    alt: "Pendulum Dowsing Course Certificate of Appreciation issued by Suryanshm School of Astrology",
   },
 ];
 

@@ -12,6 +12,7 @@ export interface TranslationContent {
   nav: {
     home: string;
     about: string;
+    certificates: string;
     services: string;
     gallery: string;
     faq: string;
@@ -109,8 +110,11 @@ export interface TranslationContent {
     eyebrow: string;
     heading: string;
     subtitle: string;
-    placeholderLabel: string;
-    placeholderHint: string;
+    issuerLabel: string;
+    recipientLabel: string;
+    dateLabel: string;
+    viewBtn: string;
+    pdfLabel: string;
   };
   faq: {
     eyebrow: string;
@@ -161,6 +165,7 @@ export const translations: Record<Language, TranslationContent> = {
     nav: {
       home: "Home",
       about: "About",
+      certificates: "Certificates",
       services: "Services",
       gallery: "Gallery",
       faq: "FAQ",
@@ -410,12 +415,15 @@ export const translations: Record<Language, TranslationContent> = {
       },
     },
     certificates: {
-      eyebrow: "Credentials & Recognition",
-      heading: "Certificates",
+      eyebrow: "Training Records",
+      heading: "Certificates & Training",
       subtitle:
-        "Dedicated space for client-provided certificates. Upload certificate images to add them here.",
-      placeholderLabel: "Certificate Image",
-      placeholderHint: "Add image to /public/images/certificates/",
+        "Provided course and training certificates. Details below reflect the text printed on each PDF document.",
+      issuerLabel: "Issued by",
+      recipientLabel: "Name on certificate",
+      dateLabel: "Date",
+      viewBtn: "View Certificate",
+      pdfLabel: "PDF Document",
     },
     faq: {
       eyebrow: "Helpful Information",
@@ -490,6 +498,7 @@ export const translations: Record<Language, TranslationContent> = {
     nav: {
       home: "హోమ్",
       about: "మా గురించి",
+      certificates: "సర్టిఫికెట్లు",
       services: "సేవలు",
       gallery: "గ్యాలరీ",
       faq: "ప్రశ్నలు",
@@ -737,12 +746,15 @@ export const translations: Record<Language, TranslationContent> = {
       },
     },
     certificates: {
-      eyebrow: "సర్టిఫికెట్లు & గుర్తింపులు",
-      heading: "సర్టిఫికెట్లు",
+      eyebrow: "శిక్షణ రికార్డులు",
+      heading: "సర్టిఫికెట్లు & శిక్షణ",
       subtitle:
-        "క్లయింట్ అందించిన సర్టిఫికెట్ల కోసం ప్రత్యేకించిన విభాగం. చిత్రాలను అప్‌లోడ్ చేసి ఇక్కడ జోడించవచ్చు.",
-      placeholderLabel: "సర్టిఫికెట్ చిత్రం",
-      placeholderHint: "/public/images/certificates/ లో చిత్రాన్ని జోడించండి",
+        "అందించబడిన కోర్సు మరియు శిక్షణ సర్టిఫికెట్లు. క్రింది వివరాలు ప్రతి PDF లో ముద్రించిన ప్రకారం చూపబడ్డాయి.",
+      issuerLabel: "జారీ చేసిన సంస్థ",
+      recipientLabel: "సర్టిఫికెట్‌పై పేరు",
+      dateLabel: "తేదీ",
+      viewBtn: "సర్టిఫికెట్ చూడండి",
+      pdfLabel: "PDF డాక్యుమెంట్",
     },
     faq: {
       eyebrow: "ఉపయోగకర సమాచారం",

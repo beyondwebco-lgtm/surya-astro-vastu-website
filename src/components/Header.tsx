@@ -30,9 +30,9 @@ export function Header() {
   const navItems = [
     { label: t.nav.home, href: "#home" },
     { label: t.nav.about, href: "#about" },
+    { label: t.nav.certificates, href: "#certificates" },
     { label: t.nav.services, href: "#services" },
     { label: t.nav.gallery, href: "#gallery" },
-    { label: t.nav.faq, href: "#faq" },
     { label: t.nav.contact, href: "#contact" },
   ];
 
