@@ -19,6 +19,7 @@ import { VastuWheel16 } from "@/components/VastuWheel16";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { FloatingContact } from "@/components/FloatingContact";
+import { WelcomeEnquiryPopup } from "@/components/WelcomeEnquiryPopup";
 
 export default function HomePage() {
   return (
@@ -65,6 +66,7 @@ export default function HomePage() {
 
         <Footer />
         <FloatingContact />
+        <WelcomeEnquiryPopup />
       </div>
     </LanguageProvider>
   );

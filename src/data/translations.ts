@@ -180,6 +180,16 @@ export interface TranslationContent {
     disclaimer: string;
     rights: string;
   };
+  welcomePopup: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    namePlaceholder: string;
+    serviceLabel: string;
+    whatsappBtn: string;
+    callBtn: string;
+    closeLabel: string;
+  };
   floating: {
     whatsapp: string;
     call: string;
@@ -564,6 +574,17 @@ export const translations: Record<Language, TranslationContent> = {
       disclaimer: "Consultations are offered for personal guidance.",
       rights: "All rights reserved.",
     },
+    welcomePopup: {
+      badge: "Since 2019",
+      title: "Quick Enquiry",
+      subtitle:
+        "Have a question about Vastu, astrology, numerology, or palmistry? Message us directly on WhatsApp.",
+      namePlaceholder: "Your name (optional)",
+      serviceLabel: "Select a service",
+      whatsappBtn: "Chat on WhatsApp",
+      callBtn: "Call Now",
+      closeLabel: "Close enquiry box",
+    },
     floating: {
       whatsapp: "WhatsApp",
       call: "Call",
@@ -943,6 +964,17 @@ export const translations: Record<Language, TranslationContent> = {
       contactHeading: "సంప్రదింపు",
       disclaimer: "సంప్రదింపులు వ్యక్తిగత మార్గదర్శకత్వం కోసం అందించబడతాయి.",
       rights: "అన్ని హక్కులు ప్రత్యేకించబడినవి.",
+    },
+    welcomePopup: {
+      badge: "2019 నుండి",
+      title: "త్వరిత విచారణ",
+      subtitle:
+        "వాస్తు, జ్యోతిష్యం, సంఖ్యాశాస్త్రం లేదా హస్తసాముద్రికం గురించి ప్రశ్న ఉందా? వాట్సాప్‌లో నేరుగా సందేశం పంపండి.",
+      namePlaceholder: "మీ పేరు (ఐచ్ఛికం)",
+      serviceLabel: "సేవను ఎంచుకోండి",
+      whatsappBtn: "వాట్సాప్‌లో మాట్లాడండి",
+      callBtn: "కాల్ చేయండి",
+      closeLabel: "విచారణ బాక్స్ మూసివేయండి",
     },
     floating: {
       whatsapp: "వాట్సాప్",
