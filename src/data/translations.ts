@@ -57,6 +57,21 @@ export interface TranslationContent {
       }
     >;
   };
+  products: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    enquireBtn: string;
+    note: string;
+    items: Record<
+      string,
+      {
+        name: string;
+        tag: string;
+        description: string;
+      }
+    >;
+  };
   whyChoose: {
     eyebrow: string;
     heading: string;
@@ -251,6 +266,34 @@ export const translations: Record<Language, TranslationContent> = {
           description:
             "A traditional practice of observing the lines, mounts, and shapes of the palm as part of personal, reflective guidance.",
           highlights: ["Palm line observation", "Traditional insights"],
+        },
+      },
+    },
+    products: {
+      eyebrow: "Traditional Items",
+      heading: "Vastu Items & Gemstones",
+      subtitle:
+        "Traditional Vastu items and gemstones available on enquiry. Please contact us directly for availability and guidance.",
+      enquireBtn: "Enquire on WhatsApp",
+      note: "Contact us directly for availability, sizing, and consultation details.",
+      items: {
+        "brahmasthana-yantra": {
+          name: "Brahmasthana Yantra",
+          tag: "Vastu Yantra",
+          description:
+            "A traditional golden-finish Vastu Purusha Mandala yantra with pyramid detailing, commonly explored for home, office, or temple placement.",
+        },
+        shankuvu: {
+          name: "Shankuvu",
+          tag: "Wooden Vastu Item",
+          description:
+            "Hand-finished wooden Vastu Shankuvu used in traditional site and foundation practices. Enquire directly for sizing and details.",
+        },
+        gemstones: {
+          name: "Gemstones",
+          tag: "Astrology",
+          description:
+            "A range of traditional gemstones discussed as part of personal astrology consultations. Enquire directly for options and guidance.",
         },
       },
     },
@@ -584,6 +627,34 @@ export const translations: Record<Language, TranslationContent> = {
           description:
             "వ్యక్తిగత మార్గదర్శకత్వంలో భాగంగా అరచేతిలోని రేఖలు మరియు ఆకారాలను గమనించే సాంప్రదాయ పద్ధతి.",
           highlights: ["అరచేతి రేఖల పరిశీలన", "సాంప్రదాయ అవగాహన"],
+        },
+      },
+    },
+    products: {
+      eyebrow: "సాంప్రదాయ వస్తువులు",
+      heading: "వాస్తు వస్తువులు & రత్నాలు",
+      subtitle:
+        "విచారణ ఆధారంగా అందుబాటులో ఉండే సాంప్రదాయ వాస్తు వస్తువులు మరియు రత్నాలు. వివరాల కోసం మమ్మల్ని నేరుగా సంప్రదించండి.",
+      enquireBtn: "వాట్సాప్‌లో విచారించండి",
+      note: "లభ్యత, పరిమాణం మరియు ఇతర వివరాల కోసం నేరుగా సంప్రదించండి.",
+      items: {
+        "brahmasthana-yantra": {
+          name: "బ్రహ్మస్థాన యంత్రం",
+          tag: "వాస్తు యంత్రం",
+          description:
+            "ఇల్లు, కార్యాలయం లేదా పూజా మందిరంలో సంప్రదాయబద్ధంగా పరిశీలించే బంగారు రంగు వాస్తు పురుష మండల పిరమిడ్ యంత్రం.",
+        },
+        shankuvu: {
+          name: "శంకువు",
+          tag: "చెక్క వాస్తు వస్తువు",
+          description:
+            "సాంప్రదాయ స్థల మరియు భూమిపూజ పద్ధతులలో ఉపయోగించే చెక్క వాస్తు శంకువు. పరిమాణం మరియు వివరాల కోసం సంప్రదించండి.",
+        },
+        gemstones: {
+          name: "రత్నాలు",
+          tag: "జ్యోతిష్యం",
+          description:
+            "వ్యక్తిగత జ్యోతిష్య సంప్రదింపులలో భాగంగా చర్చించే వివిధ సాంప్రదాయ రత్నాలు. వివరాల కోసం మమ్మల్ని సంప్రదించండి.",
         },
       },
     },

@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { ServicesMarquee } from "@/components/ServicesMarquee";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ProductsSection } from "@/components/ProductsSection";
 import {
   HowToConnectSection,
   WhyChooseSection,
@@ -43,6 +44,8 @@ export default function HomePage() {
           <CertificatesSection />
           {/* 4. Cream Services Section */}
           <ServicesSection />
+          {/* Vastu Items & Gemstones */}
+          <ProductsSection />
           {/* Optional 16-Zone Vastu Wheel (hidden until client approves zone content) */}
           <VastuWheel16 />
           {/* 5. Maroon Why-Choose-Us Section */}

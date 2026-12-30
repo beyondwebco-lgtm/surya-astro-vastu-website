@@ -283,6 +283,69 @@ export const certificates: CertificateItem[] = [
   },
 ];
 
+export interface ProductImage {
+  src: string;
+  alt: string;
+  label: string;
+}
+
+export interface ProductItem {
+  id: string;
+  name: string;
+  images: ProductImage[];
+  whatsappMessage: string;
+}
+
+export const vastuProducts: ProductItem[] = [
+  {
+    id: "brahmasthana-yantra",
+    name: "Brahmasthana Yantra",
+    images: [
+      {
+        src: "/images/products/brahmasthana-yantra-marble.jpg",
+        alt: "Golden Brahmasthana Vastu Yantra with pyramid design on marble",
+        label: "Marble view",
+      },
+      {
+        src: "/images/products/brahmasthana-yantra-plate.jpg",
+        alt: "Vastu Purusha Mandala Brahmasthana Yantra plate with golden pyramids",
+        label: "Mandala plate",
+      },
+    ],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Brahmasthana Yantra.",
+  },
+  {
+    id: "shankuvu",
+    name: "Shankuvu",
+    images: [
+      {
+        src: "/images/products/shankuvu-wood-trio.jpg",
+        alt: "Three polished wooden Vastu Shankuvu pieces",
+        label: "Wooden Shankuvu",
+      },
+    ],
+    whatsappMessage: "Hello, I would like to enquire about Shankuvu.",
+  },
+  {
+    id: "gemstones",
+    name: "Gemstones",
+    images: [
+      {
+        src: "/images/products/gemstones-collection.jpg",
+        alt: "Assorted faceted astrology gemstones collection",
+        label: "Collection view",
+      },
+      {
+        src: "/images/products/gemstones-assortment.jpg",
+        alt: "Variety of polished natural-style gemstones",
+        label: "Assorted view",
+      },
+    ],
+    whatsappMessage: "Hello, I would like to enquire about Gemstones.",
+  },
+];
+
 export const galleryItems: GalleryItem[] = [
   {
     id: "astrology-classroom-group-session",
