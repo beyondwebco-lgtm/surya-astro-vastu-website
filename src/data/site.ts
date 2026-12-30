@@ -296,6 +296,193 @@ export interface ProductItem {
   whatsappMessage: string;
 }
 
+export type ProductCategoryId = "vastu-items" | "gemstones" | "bracelets";
+
+export interface GemstoneSwatchItem {
+  id: string;
+  name: string;
+  indianName: string;
+  teName: string;
+  gradient: string;
+  ringColor: string;
+  whatsappMessage: string;
+}
+
+export interface BraceletSwatchItem {
+  id: string;
+  name: string;
+  teName: string;
+  beadColors: string[];
+  whatsappMessage: string;
+}
+
+export const gemstoneItems: GemstoneSwatchItem[] = [
+  {
+    id: "ruby-manik",
+    name: "Ruby",
+    indianName: "Manik",
+    teName: "మాణిక్యం (Ruby)",
+    gradient: "radial-gradient(circle at 35% 30%, #ff5c8a, #c8083b 55%, #6e001f)",
+    ringColor: "#c8083b",
+    whatsappMessage: "Hello, I would like to enquire about Ruby (Manik) gemstone.",
+  },
+  {
+    id: "pearl-moti",
+    name: "Pearl",
+    indianName: "Moti",
+    teName: "ముత్యం (Pearl)",
+    gradient: "radial-gradient(circle at 35% 30%, #ffffff, #f2e8eb 58%, #d4c3c8)",
+    ringColor: "#c9b5bb",
+    whatsappMessage: "Hello, I would like to enquire about Pearl (Moti) gemstone.",
+  },
+  {
+    id: "red-coral-moonga",
+    name: "Red Coral",
+    indianName: "Moonga",
+    teName: "పగడం (Red Coral)",
+    gradient: "radial-gradient(circle at 35% 30%, #ff794d, #e03c14 58%, #991f00)",
+    ringColor: "#e03c14",
+    whatsappMessage:
+      "Hello, I would like to enquire about Red Coral (Moonga) gemstone.",
+  },
+  {
+    id: "yellow-sapphire-pukhraj",
+    name: "Yellow Sapphire",
+    indianName: "Pukhraj",
+    teName: "పుష్యరాగం (Yellow Sapphire)",
+    gradient: "radial-gradient(circle at 35% 30%, #fff0a8, #eab308 55%, #9a6700)",
+    ringColor: "#d99b06",
+    whatsappMessage:
+      "Hello, I would like to enquire about Yellow Sapphire (Pukhraj) gemstone.",
+  },
+  {
+    id: "blue-sapphire-neelam",
+    name: "Blue Sapphire",
+    indianName: "Neelam",
+    teName: "నీలం (Blue Sapphire)",
+    gradient: "radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 56%, #0f1f66)",
+    ringColor: "#1d4ed8",
+    whatsappMessage:
+      "Hello, I would like to enquire about Blue Sapphire (Neelam) gemstone.",
+  },
+  {
+    id: "emerald-panna",
+    name: "Emerald",
+    indianName: "Panna",
+    teName: "పచ్చ (Emerald)",
+    gradient: "radial-gradient(circle at 35% 30%, #6ee7b7, #059669 56%, #064e3b)",
+    ringColor: "#059669",
+    whatsappMessage:
+      "Hello, I would like to enquire about Emerald (Panna) gemstone.",
+  },
+  {
+    id: "opal-dudhiya",
+    name: "Opal",
+    indianName: "Dudhiya Pathar",
+    teName: "ఓపల్ (Opal)",
+    gradient:
+      "radial-gradient(circle at 35% 30%, #ffffff, #e9f5f0 42%, #fde8f3 70%, #d9e6f2)",
+    ringColor: "#b8c7d4",
+    whatsappMessage:
+      "Hello, I would like to enquire about Opal (Dudhiya Pathar) gemstone.",
+  },
+  {
+    id: "hessonite-gomed",
+    name: "Hessonite",
+    indianName: "Gomed",
+    teName: "గోమేధికం (Hessonite)",
+    gradient: "radial-gradient(circle at 35% 30%, #fbbf24, #b45309 58%, #5c2402)",
+    ringColor: "#b45309",
+    whatsappMessage:
+      "Hello, I would like to enquire about Hessonite (Gomed) gemstone.",
+  },
+  {
+    id: "cats-eye-lehsuniya",
+    name: "Cat's Eye",
+    indianName: "Lehsuniya",
+    teName: "వైడూర్యం (Cat's Eye)",
+    gradient:
+      "linear-gradient(105deg, #6b6324 0%, #c9bd4a 45%, #fff9b0 50%, #c9bd4a 55%, #5c541d 100%)",
+    ringColor: "#9c912d",
+    whatsappMessage:
+      "Hello, I would like to enquire about Cat's Eye (Lehsuniya) gemstone.",
+  },
+];
+
+export const braceletItems: BraceletSwatchItem[] = [
+  {
+    id: "pyrite-bracelet",
+    name: "Pyrite Bracelet",
+    teName: "పైరైట్ బ్రాస్‌లెట్",
+    beadColors: ["#9c8f6e", "#6d6349", "#b5a681"],
+    whatsappMessage: "Hello, I would like to enquire about the Pyrite Bracelet.",
+  },
+  {
+    id: "dhan-yog-bracelet",
+    name: "Dhan Yog Bracelet",
+    teName: "ధన యోగ బ్రాస్‌లెట్",
+    beadColors: ["#1b5e43", "#7bc49d", "#c69a44", "#f1ede2"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Dhan Yog Bracelet.",
+  },
+  {
+    id: "citrine-bracelet",
+    name: "Citrine Bracelet",
+    teName: "సిట్రిన్ బ్రాస్‌లెట్",
+    beadColors: ["#f7d774", "#e0a12d", "#f5ebd1"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Citrine Bracelet.",
+  },
+  {
+    id: "sunstone-bracelet",
+    name: "Sunstone Bracelet",
+    teName: "సన్‌స్టోన్ బ్రాస్‌లెట్",
+    beadColors: ["#c45b28", "#9c3e18", "#df7a42"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Sunstone Bracelet.",
+  },
+  {
+    id: "cats-eye-bracelet",
+    name: "Cat's Eye Bracelet",
+    teName: "వైడూర్య బ్రాస్‌లెట్",
+    beadColors: ["#d4a64a", "#a37824", "#e8c87a"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Cat's Eye Bracelet.",
+  },
+  {
+    id: "mother-of-pearl-bracelet",
+    name: "Mother of Pearl Bracelet",
+    teName: "మదర్ ఆఫ్ పెర్ల్ బ్రాస్‌లెట్",
+    beadColors: ["#ffffff", "#f0e8e4", "#e0d7d2"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Mother of Pearl Bracelet.",
+  },
+  {
+    id: "amethyst-bracelet",
+    name: "Amethyst Bracelet",
+    teName: "అమెథిస్ట్ బ్రాస్‌లెట్",
+    beadColors: ["#8b42a6", "#64267a", "#ab66c4"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Amethyst Bracelet.",
+  },
+  {
+    id: "green-aventurine-bracelet",
+    name: "Green Aventurine Bracelet",
+    teName: "గ్రీన్ అవెంచురిన్ బ్రాస్‌లెట్",
+    beadColors: ["#3f9d60", "#2d7c49", "#69ba85"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Green Aventurine Bracelet.",
+  },
+  {
+    id: "rose-quartz-bracelet",
+    name: "Rose Quartz Bracelet",
+    teName: "రోజ్ క్వార్ట్జ్ బ్రాస్‌లెట్",
+    beadColors: ["#f7b5c9", "#eba0b6", "#fbd2df"],
+    whatsappMessage:
+      "Hello, I would like to enquire about the Rose Quartz Bracelet.",
+  },
+];
+
 export const vastuProducts: ProductItem[] = [
   {
     id: "brahmasthana-yantra",

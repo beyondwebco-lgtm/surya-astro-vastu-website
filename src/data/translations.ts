@@ -63,6 +63,18 @@ export interface TranslationContent {
     subtitle: string;
     enquireBtn: string;
     note: string;
+    tabs: {
+      all: string;
+      vastuItems: string;
+      gemstones: string;
+      bracelets: string;
+    };
+    subheadings: {
+      vastuItems: { title: string; subtitle: string };
+      gemstones: { title: string; subtitle: string };
+      bracelets: { title: string; subtitle: string };
+    };
+    representativeLabel: string;
     items: Record<
       string,
       {
@@ -270,12 +282,33 @@ export const translations: Record<Language, TranslationContent> = {
       },
     },
     products: {
-      eyebrow: "Traditional Items",
-      heading: "Vastu Items & Gemstones",
+      eyebrow: "Traditional Collection",
+      heading: "Vastu Items, Gemstones & Bracelets",
       subtitle:
-        "Traditional Vastu items and gemstones available on enquiry. Please contact us directly for availability and guidance.",
+        "Browse by category below. Enquire directly on WhatsApp for availability, consultation guidance, and details.",
       enquireBtn: "Enquire on WhatsApp",
-      note: "Contact us directly for availability, sizing, and consultation details.",
+      note: "Visual color swatches are shown for gemstones and bracelets until individual client photos are added. Contact us directly for availability and guidance.",
+      tabs: {
+        all: "All Categories",
+        vastuItems: "Vastu Items",
+        gemstones: "Gemstones",
+        bracelets: "Crystal Bracelets",
+      },
+      subheadings: {
+        vastuItems: {
+          title: "Vastu Items",
+          subtitle: "Traditional Brahmasthana Yantra, Shankuvu, and assorted gemstone references.",
+        },
+        gemstones: {
+          title: "Gemstones (Navratna & Upratna)",
+          subtitle: "Nine traditional stones discussed during personal astrology consultations.",
+        },
+        bracelets: {
+          title: "Crystal Bracelets",
+          subtitle: "Beaded crystal bracelet options available on enquiry.",
+        },
+      },
+      representativeLabel: "Colour reference",
       items: {
         "brahmasthana-yantra": {
           name: "Brahmasthana Yantra",
@@ -631,12 +664,33 @@ export const translations: Record<Language, TranslationContent> = {
       },
     },
     products: {
-      eyebrow: "సాంప్రదాయ వస్తువులు",
-      heading: "వాస్తు వస్తువులు & రత్నాలు",
+      eyebrow: "సాంప్రదాయ సేకరణ",
+      heading: "వాస్తు వస్తువులు, రత్నాలు & బ్రాస్‌లెట్లు",
       subtitle:
-        "విచారణ ఆధారంగా అందుబాటులో ఉండే సాంప్రదాయ వాస్తు వస్తువులు మరియు రత్నాలు. వివరాల కోసం మమ్మల్ని నేరుగా సంప్రదించండి.",
+        "వర్గం వారీగా చూడండి. లభ్యత మరియు మార్గదర్శకత్వం కోసం వాట్సాప్‌లో నేరుగా విచారించండి.",
       enquireBtn: "వాట్సాప్‌లో విచారించండి",
-      note: "లభ్యత, పరిమాణం మరియు ఇతర వివరాల కోసం నేరుగా సంప్రదించండి.",
+      note: "వ్యక్తిగత ఫోటోలు జోడించే వరకు రత్నాలు మరియు బ్రాస్‌లెట్లకు రంగు సూచికలు చూపబడ్డాయి. వివరాల కోసం నేరుగా సంప్రదించండి.",
+      tabs: {
+        all: "అన్ని వర్గాలు",
+        vastuItems: "వాస్తు వస్తువులు",
+        gemstones: "రత్నాలు",
+        bracelets: "క్రిస్టల్ బ్రాస్‌లెట్లు",
+      },
+      subheadings: {
+        vastuItems: {
+          title: "వాస్తు వస్తువులు",
+          subtitle: "బ్రహ్మస్థాన యంత్రం, శంకువు మరియు రత్నాల సేకరణ.",
+        },
+        gemstones: {
+          title: "రత్నాలు (నవరత్నాలు & ఉపరత్నాలు)",
+          subtitle: "వ్యక్తిగత జ్యోతిష్య సంప్రదింపులలో చర్చించే తొమ్మిది సాంప్రదాయ రత్నాలు.",
+        },
+        bracelets: {
+          title: "క్రిస్టల్ బ్రాస్‌లెట్లు",
+          subtitle: "విచారణ ఆధారంగా అందుబాటులో ఉండే క్రిస్టల్ బ్రాస్‌లెట్ రకాలు.",
+        },
+      },
+      representativeLabel: "రంగు సూచన",
       items: {
         "brahmasthana-yantra": {
           name: "బ్రహ్మస్థాన యంత్రం",

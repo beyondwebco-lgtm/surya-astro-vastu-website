@@ -3,11 +3,20 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Expand, X } from "lucide-react";
-import { getWhatsAppUrl, vastuProducts, type ProductItem } from "@/data/site";
+import {
+  braceletItems,
+  gemstoneItems,
+  getWhatsAppUrl,
+  vastuProducts,
+  type ProductCategoryId,
+  type ProductItem,
+} from "@/data/site";
 import { FadeIn } from "./FadeIn";
 import { useLanguage } from "./LanguageContext";
 import { OrnateDivider } from "./SunMotif";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+
+type TabValue = "all" | ProductCategoryId;
 
 function ProductCard({
   product,
@@ -27,7 +36,6 @@ function ProductCard({
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-gold/40 bg-cream shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-lg">
-      {/* Main Product Photo */}
       <div className="relative">
         <button
           type="button"
@@ -51,7 +59,6 @@ function ProductCard({
           </span>
         </button>
 
-        {/* Subtle thumbnail switcher when multiple clean photos exist */}
         {product.images.length > 1 && (
           <div className="flex items-center justify-center gap-2 border-t border-border-warm bg-cream-soft/60 px-4 py-2.5">
             {product.images.map((img, idx) => (
@@ -80,7 +87,6 @@ function ProductCard({
         )}
       </div>
 
-      {/* Product Copy & WhatsApp Enquiry */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
           {tag && (
@@ -88,9 +94,9 @@ function ProductCard({
               {tag}
             </span>
           )}
-          <h3 className="mt-4 font-serif text-2xl font-semibold text-maroon">
+          <h4 className="mt-4 font-serif text-2xl font-semibold text-maroon">
             {title}
-          </h3>
+          </h4>
           <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
             {description}
           </p>
@@ -115,8 +121,62 @@ function ProductCard({
   );
 }
 
+/**
+ * Clean SVG circular beaded bracelet visual matching each stone's palette.
+ */
+function BraceletSwatch({ colors }: { colors: string[] }) {
+  const beadCount = 14;
+  const radius = 38;
+  const center = 52;
+
+  return (
+    <svg
+      viewBox="0 0 104 104"
+      className="h-24 w-24 drop-shadow-sm"
+      aria-hidden="true"
+    >
+      <circle
+        cx={center}
+        cy={center}
+        r={radius}
+        fill="none"
+        stroke="#d4a64a"
+        strokeWidth="1"
+        strokeOpacity="0.45"
+      />
+      {Array.from({ length: beadCount }, (_, i) => {
+        const angle = (i / beadCount) * Math.PI * 2;
+        const x = center + Math.cos(angle) * radius;
+        const y = center + Math.sin(angle) * radius;
+        const fill = colors[i % colors.length];
+        return (
+          <g key={i}>
+            <circle
+              cx={x}
+              cy={y}
+              r={8.2}
+              fill={fill}
+              stroke="#2b1a17"
+              strokeOpacity="0.18"
+              strokeWidth="0.7"
+            />
+            <circle
+              cx={x - 2.4}
+              cy={y - 2.4}
+              r={2.2}
+              fill="#ffffff"
+              fillOpacity="0.48"
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function ProductsSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<TabValue>("all");
   const [lightbox, setLightbox] = useState<{
     src: string;
     alt: string;
@@ -133,6 +193,17 @@ export function ProductsSection() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightbox, closeLightbox]);
+
+  const showVastu = activeTab === "all" || activeTab === "vastu-items";
+  const showGemstones = activeTab === "all" || activeTab === "gemstones";
+  const showBracelets = activeTab === "all" || activeTab === "bracelets";
+
+  const tabs: { id: TabValue; label: string }[] = [
+    { id: "all", label: t.products.tabs.all },
+    { id: "vastu-items", label: t.products.tabs.vastuItems },
+    { id: "gemstones", label: t.products.tabs.gemstones },
+    { id: "bracelets", label: t.products.tabs.bracelets },
+  ];
 
   return (
     <section
@@ -157,25 +228,180 @@ export function ProductsSection() {
           </p>
         </FadeIn>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {vastuProducts.map((product, index) => (
-            <FadeIn key={product.id} delayMs={index * 70}>
-              <ProductCard
-                product={product}
-                onOpenLightbox={(src, alt, title) =>
-                  setLightbox({ src, alt, title })
-                }
-              />
-            </FadeIn>
-          ))}
+        {/* Category Filter Tabs */}
+        <div
+          className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
+          role="tablist"
+          aria-label="Product categories"
+        >
+          {tabs.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveTab(tab.id)}
+                className={`rounded-full px-5 py-2 text-xs font-semibold tracking-wider uppercase transition-all sm:text-sm ${
+                  isSelected
+                    ? "bg-maroon text-cream shadow-sm"
+                    : "border border-gold/45 bg-cream text-maroon hover:border-gold hover:bg-gold-pale/60"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <p className="mt-8 text-center text-xs text-ink-muted">
+        <div className="mt-14 space-y-16">
+          {/* Category 1: Vastu Items */}
+          {showVastu && (
+            <div>
+              <div className="mb-7 flex flex-col justify-between gap-2 border-b border-gold/40 pb-4 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold text-maroon sm:text-3xl">
+                    {t.products.subheadings.vastuItems.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted">
+                    {t.products.subheadings.vastuItems.subtitle}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold tracking-widest text-maroon uppercase">
+                  {vastuProducts.length} Items
+                </span>
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {vastuProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onOpenLightbox={(src, alt, title) =>
+                      setLightbox({ src, alt, title })
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Category 2: Gemstones (Navratna & Upratna) */}
+          {showGemstones && (
+            <div>
+              <div className="mb-7 flex flex-col justify-between gap-2 border-b border-gold/40 pb-4 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold text-maroon sm:text-3xl">
+                    {t.products.subheadings.gemstones.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted">
+                    {t.products.subheadings.gemstones.subtitle}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold tracking-widest text-maroon uppercase">
+                  {gemstoneItems.length} Stones
+                </span>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+                {gemstoneItems.map((stone) => (
+                  <article
+                    key={stone.id}
+                    className="group flex flex-col items-center rounded-3xl border border-gold/40 bg-cream p-6 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-md"
+                  >
+                    <div
+                      className="flex h-22 w-22 items-center justify-center rounded-full border-2 border-gold/30 bg-cream-soft shadow-inner"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className="h-14 w-16 rounded-[46%_54%_50%_50%/54%_48%_52%_46%] shadow-md transition-transform duration-300 group-hover:scale-105"
+                        style={{
+                          background: stone.gradient,
+                          boxShadow: `0 8px 18px -6px ${stone.ringColor}66`,
+                        }}
+                      />
+                    </div>
+                    <p className="mt-4 text-xs font-semibold tracking-wider text-ink-muted uppercase">
+                      {lang === "te" ? stone.indianName : stone.name}
+                    </p>
+                    <h4 className="mt-1 font-serif text-2xl font-semibold text-maroon">
+                      {lang === "te" ? stone.teName : stone.indianName}
+                    </h4>
+                    <p className="mt-1 text-[11px] text-ink-muted">
+                      {t.products.representativeLabel}
+                    </p>
+
+                    <a
+                      href={getWhatsAppUrl(stone.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon/25 bg-cream-soft px-4 py-2 text-xs font-bold text-maroon-deep transition-all hover:border-orange hover:bg-orange"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                      {t.products.enquireBtn}
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Category 3: Crystal Bracelets */}
+          {showBracelets && (
+            <div>
+              <div className="mb-7 flex flex-col justify-between gap-2 border-b border-gold/40 pb-4 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold text-maroon sm:text-3xl">
+                    {t.products.subheadings.bracelets.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted">
+                    {t.products.subheadings.bracelets.subtitle}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold tracking-widest text-maroon uppercase">
+                  {braceletItems.length} Bracelets
+                </span>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+                {braceletItems.map((bracelet) => (
+                  <article
+                    key={bracelet.id}
+                    className="group flex flex-col items-center rounded-3xl border border-gold/40 bg-cream p-6 text-center shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-md"
+                  >
+                    <div className="flex h-24 w-24 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                      <BraceletSwatch colors={bracelet.beadColors} />
+                    </div>
+                    <h4 className="mt-3 font-serif text-xl font-semibold text-maroon">
+                      {lang === "te" ? bracelet.teName : bracelet.name}
+                    </h4>
+                    <p className="mt-1 text-[11px] text-ink-muted">
+                      {t.products.representativeLabel}
+                    </p>
+
+                    <a
+                      href={getWhatsAppUrl(bracelet.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-maroon/25 bg-cream-soft px-4 py-2 text-xs font-bold text-maroon-deep transition-all hover:border-orange hover:bg-orange"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                      {t.products.enquireBtn}
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <p className="mt-10 text-center text-xs text-ink-muted">
           {t.products.note}
         </p>
       </div>
 
-      {/* Lightbox */}
+      {/* Lightbox for real product photos */}
       {lightbox && (
         <div
           role="dialog"
